@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette */
+  --color-burgundy: #781F3A;
+  --color-burgundy-dark: #5A162B;
+  --color-burgundy-soft: #F5EBEF;
+  --color-burgundy-muted: #9B435E;
+
+  --color-gold: #D6B477;
+  --color-gold-light: #EAD7B1;
+  --color-gold-dark: #8E6B32;
+  --color-gold-soft: #F9F3E6;
+
+  --color-ivory: #FFFDF7;
+  --color-beige: #F4EEE8;
+  --color-beige-deep: #EBE2D8;
+  --color-surface: #FFFFFF;
+
+  --color-charcoal: #292929;
+  --color-muted: #5E5653;
+  --color-subtle: #8A807C;
+  --color-border: #E6DDD3;
+  --color-border-strong: #D4C8BA;
+
+  /* Semantic Colors */
+  --color-success: #2E6B4F;
+  --color-success-soft: #EDF5F1;
+  --color-info: #3B5E7D;
+  --color-info-soft: #EEF3F7;
+  --color-warning: #9A6B26;
+  --color-warning-soft: #FBF4E7;
+  --color-error: #9E2A3B;
+  --color-error-soft: #FAECEF;
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-accent: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  /* Shadows (soft, warm-tinted luxury elevation) */
+  --shadow-soft: 0 4px 20px -4px rgba(41, 41, 41, 0.06), 0 1px 4px -1px rgba(120, 31, 58, 0.04);
+  --shadow-card: 0 10px 30px -10px rgba(41, 41, 41, 0.08), 0 2px 8px -2px rgba(120, 31, 58, 0.05);
+  --shadow-elevated: 0 20px 50px -15px rgba(41, 41, 41, 0.14), 0 4px 12px -4px rgba(120, 31, 58, 0.06);
+  --shadow-gold: 0 8px 24px -8px rgba(214, 180, 119, 0.45);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Animations */
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #781F3A;
+    color: #FFFDF7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8E6B32;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-luxury {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-luxury {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-luxury {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .shimmer-beige {
+    background: linear-gradient(90deg, #F4EEE8 25%, #FAF6F1 50%, #F4EEE8 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .hairline-gold {
+    border-color: rgba(214, 180, 119, 0.45);
+  }
+
+  .glass-ivory {
+    background-color: rgba(255, 253, 247, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
